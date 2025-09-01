@@ -1,0 +1,135 @@
+[gd_scene load_steps=10 format=3 uid="uid://c58r652bwepk8"]
+
+[ext_resource type="Script" uid="uid://bdxhep26mn5uk" path="res://Scenes/Game UI/game_ui.gd" id="1_ewb7e"]
+[ext_resource type="FontFile" uid="uid://4nkjcgxkg6tg" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_rqyyo"]
+[ext_resource type="AudioStream" uid="uid://bhghwykx1rkaw" path="res://assets/audio/score.wav" id="3_hfukf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ewb7e"]
+font = ExtResource("1_rqyyo")
+font_size = 25
+font_color = Color(0.768627, 0.207843, 0.207843, 1)
+shadow_color = Color(0, 0.603922, 0.94902, 0.619608)
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hfukf"]
+font = ExtResource("1_rqyyo")
+font_size = 78
+font_color = Color(0.768627, 0.207843, 0.207843, 1)
+shadow_color = Color(0, 0.603922, 0.94902, 0.619608)
+shadow_offset = Vector2(1, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2u241"]
+font = ExtResource("1_rqyyo")
+font_size = 40
+shadow_color = Color(0, 0.603922, 0.94902, 0.619608)
+shadow_offset = Vector2(1, 5)
+
+[sub_resource type="Animation" id="Animation_hfukf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PressSpaceLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ewb7e"]
+resource_name = "flash"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PressSpaceLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.199686, 0.403447, 0.599058),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2u241"]
+_data = {
+&"RESET": SubResource("Animation_hfukf"),
+&"flash": SubResource("Animation_ewb7e")
+}
+
+[node name="Game UI" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ewb7e")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "0000"
+label_settings = SubResource("LabelSettings_ewb7e")
+
+[node name="GameOverLabel" type="Label" parent="."]
+visible = false
+layout_mode = 2
+offset_left = 44.0
+offset_top = 387.0
+offset_right = 436.0
+offset_bottom = 466.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_hfukf")
+
+[node name="PressSpaceLabel" type="Label" parent="."]
+visible = false
+layout_mode = 2
+offset_left = 127.0
+offset_top = 787.0
+offset_right = 352.0
+offset_bottom = 828.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "PRESS SPACE"
+label_settings = SubResource("LabelSettings_2u241")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2u241")
+}
+autoplay = "flash"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_hfukf")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

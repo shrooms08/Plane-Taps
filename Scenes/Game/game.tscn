@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://bi3cp6svqppe"]
+
+[ext_resource type="Script" uid="uid://c82gym3jvg153" path="res://Scenes/Game/game.gd" id="1_i1e5p"]
+[ext_resource type="Texture2D" uid="uid://dxlgq64i3wg4t" path="res://assets/background/rocks_2.png" id="1_qxfds"]
+[ext_resource type="PackedScene" uid="uid://cjfsp3ysn1wr8" path="res://Scenes/Plane/plane.tscn" id="2_qikps"]
+[ext_resource type="PackedScene" uid="uid://bva0au548qby7" path="res://Scenes/ParallaxBG/parallax_bg.tscn" id="3_flgk0"]
+[ext_resource type="PackedScene" uid="uid://pjff1bj15ebb" path="res://Scenes/Barrier/barrier.tscn" id="3_qikps"]
+[ext_resource type="PackedScene" uid="uid://c58r652bwepk8" path="res://Scenes/Game UI/game_ui.tscn" id="5_ciybh"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_i1e5p")
+
+[node name="Rocks2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(147, 315)
+texture = ExtResource("1_qxfds")
+
+[node name="ParallaxBG" parent="." instance=ExtResource("3_flgk0")]
+scale = Vector2(0.79, 0.79)
+
+[node name="Plane" parent="." instance=ExtResource("2_qikps")]
+position = Vector2(54, 400)
+
+[node name="Barrier" parent="." instance=ExtResource("3_qikps")]
+
+[node name="PipesHolder" type="Node" parent="."]
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 1.2
+autostart = true
+
+[node name="UpperPoint" type="Marker2D" parent="."]
+position = Vector2(506, 206)
+
+[node name="LowerPoint" type="Marker2D" parent="."]
+position = Vector2(506, 513)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Game UI" parent="CanvasLayer" instance=ExtResource("5_ciybh")]
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

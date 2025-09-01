@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3 uid="uid://cjfsp3ysn1wr8"]
+
+[ext_resource type="Script" uid="uid://dsp3qt63t5r1m" path="res://Scenes/Plane/plane.gd" id="1_e1cjv"]
+[ext_resource type="Texture2D" uid="uid://c3pjwb1vh175s" path="res://assets/plane/planes_sheet.png" id="1_w5rwy"]
+[ext_resource type="AudioStream" uid="uid://fyvraxsmijan" path="res://assets/audio/engine.mp3" id="3_ohuft"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1cjv"]
+atlas = ExtResource("1_w5rwy")
+region = Rect2(0, 0, 88, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohuft"]
+atlas = ExtResource("1_w5rwy")
+region = Rect2(88, 0, 88, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1yso"]
+atlas = ExtResource("1_w5rwy")
+region = Rect2(176, 0, 88, 73)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o1831"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1cjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohuft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1yso")
+}],
+"loop": true,
+"name": &"Fly",
+"speed": 30.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w5rwy"]
+radius = 21.0535
+
+[sub_resource type="Animation" id="Animation_ohuft"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_e1cjv"]
+resource_name = "jump"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.349066, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m1yso"]
+_data = {
+&"RESET": SubResource("Animation_ohuft"),
+&"jump": SubResource("Animation_e1cjv")
+}
+
+[node name="Plane" type="CharacterBody2D"]
+script = ExtResource("1_e1cjv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_o1831")
+animation = &"Fly"
+autoplay = "Fly"
+frame = 1
+frame_progress = 0.788634
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, 0)
+shape = SubResource("CircleShape2D_w5rwy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_m1yso")
+}
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ohuft")
+volume_db = -15.0
